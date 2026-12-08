@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:title" content="공유 쇼핑"><meta property="og:description" content="릴스 속 상품, 댓글 대신 공유로 찾기. 직접 눌러 보는 프로토타입과 기획 노트"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ko"><head><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script><meta property="og:title" content="공유 쇼핑"><meta property="og:description" content="릴스 속 상품, 댓글 대신 공유로 찾기. 직접 눌러 보는 프로토타입과 기획 노트"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>공유 쇼핑</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -822,6 +822,6 @@ reset();
 function fit(){const w=$('WR');if(!w)return;w.style.zoom=1;const z=Math.min(1,(innerHeight-96)/w.offsetHeight);w.style.zoom=z}
 addEventListener('resize',fit);fit();
 const SHOT={linked:()=>{go(0);S.linked.DgABC1234xy=['sock','soy'];S.uv='app';S.pg='post'},ask:()=>{go(1);S.uv='app';S.pg='post'},lens:()=>{go(2);S.uv='app';S.pg='post';S.lens=2;S.lsel='bag'},req:()=>{go(1);S.tab='공유 쇼핑';S.uv='reel'},home:()=>{goHome()}};
-const sh=location.hash.match(/shot=(\w+)/);if(sh){document.body.classList.add('shot',sh[1]=='req'?'shC':'shU');SHOT[sh[1]]();S.sc=null;draw()}else go(0);// 열자마자 1번 장면과 초록 힌트로 시작
+const sh=location.hash.match(/shot=(\w+)/);if(sh){document.body.classList.add('shot',sh[1]=='req'?'shC':'shU');SHOT[sh[1]]();S.sc=null;draw()}else if(/instagram\.com\/(reel|p)\//.test(decodeURIComponent(location.search))){SHOT.linked();draw()}else go(0);// 인스타에서 공유로 열리면 결과 화면부터. 열자마자 1번 장면과 초록 힌트로 시작
 addEventListener('scroll',()=>{const d=$('doc');if(!d)return;const on=d.getBoundingClientRect().top<120;$('nD').classList.toggle('on',on);$('nP').classList.toggle('on',!on);let cur=null;document.querySelectorAll('.doc h2[id]').forEach(h=>{if(h.getBoundingClientRect().top<160)cur=h.id});document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+cur))},{passive:true});
 </script></body></html>
