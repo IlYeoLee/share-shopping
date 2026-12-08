@@ -490,7 +490,54 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .src2{font-size:12px;color:#8c8c8c;line-height:1.6}
 .live{display:flex;gap:20px;align-items:flex-start}.live iframe{width:326px;height:420px;border:1px solid #e5e5e5;border-radius:12px;flex:none}
 @media(max-width:900px){.g3{grid-template-columns:1fr}.live{flex-direction:column}}
-</style></head><body>
+</style><style>/* ===== 기획 노트 문서 시스템 =====
+ 글자: 섹션 제목 26 / 소제목 19 / 본문 16 / 박스 본문 15 / 캡션 13 / 라벨 13
+ 색: 제목 #111 · 본문 #333 · 보조 #666 · 캡션 #8a8f94 · 포인트 #03a94d(라벨·번호에만)
+ 선: 섹션 사이 한 줄 + 박스 안 줄 구분에만
+ 박스: 회색 면 #f5f6f7, 모서리 16, 안쪽 24/28, 위아래 24
+ 간격: 문단 16 · 소제목 위 48 · 섹션 위 96 */
+.doc .body{font-size:16px;line-height:1.8;color:#333;counter-reset:sec -1}
+.doc .body p{margin:0 0 16px}
+.doc .body b{color:#111;font-weight:700}
+.doc .body h2{counter-increment:sec;font-size:26px;line-height:1.35;letter-spacing:-.6px;color:#111;margin:96px 0 24px;padding-top:48px;border-top:1px solid #e6e8ea}
+.doc .body h2:before{content:"0" counter(sec);display:block;font-size:13px;font-weight:700;color:#03a94d;letter-spacing:0;margin-bottom:8px}
+.doc .body h3{font-size:19px;line-height:1.4;letter-spacing:-.3px;color:#111;margin:48px 0 12px}
+.doc .body h2+h3{margin-top:0}
+.doc figcaption,.doc .src2{font-size:13px;line-height:1.6;color:#8a8f94}
+/* 박스 */
+.tldr,.case,.chk,.kl,.vo,.cmp>div{background:#f5f6f7;border:0;border-radius:16px}
+.tldr,.case,.chk,.kl{padding:24px 28px;margin:24px 0}
+.tldr>b,.chk .chh{display:block;font-size:13px;font-weight:700;color:#03a94d!important;margin:0 0 8px}
+.tldr ul{list-style:none;margin:0;padding:0}
+.tldr li,.chk .cr,.kl li{padding:14px 0;border-top:1px solid #e6e8ea;font-size:15px;line-height:1.7;color:#333}
+.tldr li:first-child,.chk .cr:first-of-type,.kl li:first-child{border-top:0;padding-top:4px}
+.tldr li:last-child,.chk .cr:last-child,.kl li:last-child{padding-bottom:0}
+.tldr li:before{display:none}
+.tldr li:first-child{font-size:16px;color:#111}
+.chk .cr>b,.kl li>b{display:block;font-size:15px;color:#111;margin-bottom:2px}
+.chk .cr p,.doc .kl li span,.kl li span{display:block;margin:0;font-size:15px!important;line-height:1.7;color:#666!important}
+.chk .cr p.alt{margin-top:4px;color:#111!important}
+.kl{list-style:none}
+/* 인용 */
+.vo{padding:16px 20px;margin:0 0 8px;font-size:15px;line-height:1.7;color:#111}
+.vo small{display:block;margin-top:4px;font-size:13px;color:#8a8f94}
+.vo+p,.vo+h3{margin-top:24px}
+/* 사례 박스 */
+.case .ch{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.case .cn{min-width:28px;height:28px;padding:0 8px;box-sizing:border-box;border-radius:14px;background:#111;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.case .ch b{display:block;font-size:19px;line-height:1.4;color:#111}
+.case .ch small{display:block;font-size:13px;line-height:1.5;color:#8a8f94;margin-top:2px}
+.case>p{font-size:15px;line-height:1.75;margin:0 0 12px}
+.cs2{display:grid;grid-template-columns:repeat(2,220px);gap:24px;justify-content:center;margin-top:24px}
+.cs2 figure{margin:0}.cs2 img{width:100%;display:block;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #e3e5e8}
+.cs2 figcaption{text-align:left;margin-top:10px}
+.cs2 .cl{display:block;font-size:13px;font-weight:700;color:#03a94d;margin-bottom:2px}
+.case .fig2{margin:20px 0 0}
+.cmp>div{padding:20px}
+.doc .body .why li{font-size:15px}
+@media(max-width:760px){.tldr,.case,.chk,.kl{padding:20px}.cs2{grid-template-columns:1fr 1fr;gap:12px}.doc .body h2{margin-top:72px;padding-top:40px;font-size:23px}}
+</style>
+</head><body>
 <header class="abar" id="top"><div class="in"><a class="brand" href="#"><span class="abi"><svg viewBox="0 0 28 28"><path d="M7 10h14l-1.2 12.2a2 2 0 0 1-2 1.8H10.2a2 2 0 0 1-2-1.8z" fill="#03c75a"/><path d="M10.5 11V8.5a3.5 3.5 0 0 1 7 0V11" fill="none" stroke="#1c1c1c" stroke-width="2" stroke-linecap="round"/></svg><em>N</em></span><b>공유 쇼핑</b></a><nav><a href="#" id="nP" class="on">프로토타입</a><a href="#doc" id="nD">기획 노트</a></nav></div></header>
 <div class="stg"><aside class="side">
 <h1 class="sh1">직접 눌러 보는 프로토타입</h1>
@@ -515,16 +562,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <h1>릴스 속 상품, 댓글 대신 공유로 찾게 하기</h1>
 <div class="by">2026년 12월, 네이버 동계 인턴 Design 지원 과제</div>
 
-<style>
-.tldr{background:#f5f6f7;border-radius:16px;padding:24px 28px;margin:8px 0 40px}
-.tldr>b{display:block;font-size:13px;font-weight:600;color:#03a94d;margin-bottom:12px}
-.tldr ul{list-style:none;margin:0;padding:0}
-.tldr li{position:relative;padding:10px 0 10px 16px;font-size:15px;line-height:1.6;color:#333;border-top:1px solid #e6e8ea}
-.tldr li:before{content:"";position:absolute;left:0;top:20px;width:5px;height:5px;border-radius:50%;background:#b8bcc0}
-.tldr li:first-child{border-top:0;padding:0 0 14px;font-size:16px;color:#111}
-.tldr li:first-child:before{display:none}
-@media(max-width:760px){.tldr{padding:18px 18px}.tldr li{font-size:14px}.tldr li:first-child{font-size:15px}}
-</style>
 <div class="tldr"><b>한눈에 보기</b><ul>
 <li><b>가설</b>: 릴스 속 상품이 궁금한 순간, 사용자는 댓글보다 공유를 먼저 누를 것이다. 이 문서는 그 가설을 검증하기 위한 첫 설계안이에요.</li>
 <li>릴스 속 상품이 궁금하면, 댓글 대신 <b>릴스를 네이버로 공유</b>합니다.</li>
@@ -532,11 +569,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <li>네이버 앱 안의 <b>미니앱</b>이라 설치 없이 열리고, 로그인과 알림, 네이버페이를 그대로 씁니다.</li>
 </ul></div>
 
-<style>
-.vo{margin:0 0 12px;padding:16px 20px;background:#f5f6f7;border-radius:12px;font-size:15px;line-height:1.6;color:#222}
-.vo small{display:block;margin-top:6px;font-size:12px;color:#8a8f94}
-.bg h3{font-size:18px;margin:40px 0 12px}
-</style>
 <div class="bg">
 <h2 id="s00">왜 이 문제, 왜 이 세대인가요</h2><h3>지금은 어떻게 찾나</h3>
 </div>
@@ -553,24 +585,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <p>이 세대는 검색창에 단어를 넣기보다 보고, 묻고, 건네는 데 익숙해요. 그런데 이름도 브랜드도 모르는 영상 속 상품은 말로 설명하기 어렵습니다. 그래서 묻는 대신 <b>본 영상을 그대로 건네면 답이 오도록</b> 설계했습니다.</p>
 <p>공유 쇼핑은 이 두 경우를 <b>공유 버튼 하나</b>로 묶을 수 있다고 보고 설계했습니다. 앞의 경우가 아래의 1, 2번이고, 뒤의 경우가 3번이에요.</p>
 
-<style>
-.case{background:#f5f6f7;border-radius:20px;padding:28px 28px 32px;margin:24px 0}
-.case .ch{display:flex;gap:12px;align-items:center;margin-bottom:16px}
-.case .cn{min-width:30px;height:30px;padding:0 8px;box-sizing:border-box;border-radius:15px;background:#111;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-.case .ch b{display:block;font-size:18px;line-height:1.35;color:#111}.case .ch small{display:block;font-size:13px;color:#767676;margin-top:2px}
-.case>p{margin:0 0 10px}
-.cs2{display:grid;grid-template-columns:repeat(2,220px);gap:24px;justify-content:center;margin-top:24px}
-.cs2 figure{margin:0}.cs2 img{width:100%;display:block;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #e3e5e8}
-.cs2 figcaption{display:block;font-size:13px;line-height:1.5;color:#555;margin-top:10px;text-align:left}
-.cs2 .cl{display:block;font-size:12px;font-weight:700;color:#03a94d;margin-bottom:2px}
-.case .fig2{margin:20px 0 0}
-.chk{border:1px solid #e6e8ea;border-radius:16px;padding:20px 24px;margin:24px 0}
-.chk .chh{display:block;font-size:13px;font-weight:700;color:#e5503b;margin-bottom:4px}
-.chk .cr{padding:14px 0;border-top:1px solid #f0f1f2}.chk .cr:first-of-type{border-top:0}
-.chk .cr>b{display:block;font-size:15px;color:#111;margin-bottom:4px}
-.chk .cr p{margin:0;font-size:14px;line-height:1.6;color:#555}.chk .cr p.alt{margin-top:6px;color:#111;font-weight:500}
-@media(max-width:760px){.case{padding:20px 16px 24px}.cs2{grid-template-columns:1fr 1fr;gap:12px}.chk{padding:16px 18px}}
-</style>
 <h2 id="s01">공유 한 번이면 무엇이 일어나나요</h2>
 <p>공유 버튼을 누르면 앱에서 앱으로 넘어가는 건 <b>링크 한 줄</b>뿐이에요. <code>instagram.com/reel/DgABC1234xy/</code>처럼 생겼고, 여기서 DgABC1234xy가 게시물마다 다른 <b>게시물 코드</b>입니다.</p>
 <p>공유 쇼핑은 <b>이 코드 하나로 "이 릴스에 연결된 상품"을 찾습니다.</b> 영상을 분석하지도, 인스타그램에서 이미지를 가져오지도 않아요. 결과는 크리에이터가 크리에이터샵을 어떻게 쓰고 있느냐에 따라 세 갈래로 나뉩니다.</p>
@@ -618,7 +632,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <p>구매 버튼은 이 창 안에서 네이버페이 결제 화면으로 이어집니다. 애플은 공유 창에서 네이버 앱으로 바로 건너뛰는 것을 공식적으로 열어 두지 않아서, 결제까지 창 안에서 끝내는 쪽으로 설계했어요. 네이버 앱과 공유 창은 로그인 정보를 함께 쓸 수 있어 다시 로그인하지 않습니다.</p>
 
 
-<style>.kl{list-style:none;padding:0;margin:12px 0 8px;border-top:1px solid #eee}.kl li{padding:12px 0;border-bottom:1px solid #eee;line-height:1.6}.kl li b{display:block;font-size:15px;color:#111}.doc .kl li span,.kl li span{display:block;margin-top:2px;font-size:15px!important;line-height:1.65;color:#444!important}</style>
 <h2 id="s04">실제로 되나요, 걸리는 건 없나요</h2>
 <p>새로 만들 것은 거의 없어요. <b>넘어오는 링크 한 줄, 네이버에 이미 있는 연동과 검색, 크리에이터샵 구매 링크</b>면 됩니다.</p>
 <h3>1. 공유로 받는 건 릴스 주소 한 줄</h3>
