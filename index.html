@@ -593,7 +593,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <i class="fa"></i>
 <div class="fs"><span class="fl">2 넘어오는 것</span><div class="lnk">instagram.com/reel/<br><span style="white-space:nowrap"><mark>DgABC1234xy</mark>/</span><small>↑ 게시물 코드</small></div><p>영상도 사진도 아닌<br>링크 한 줄이에요</p></div>
 <i class="fa"></i>
-<div class="fs fw"><span class="fl">3 코드로 찾는 순서</span><ol class="ord"><li><b>크리에이터가 연결한 상품</b><span>크리에이터가 이 릴스에 붙여 둔 상품을 보여 줘요</span></li><li><b>먼저 찾은 사람들의 답</b><span>먼저 공유한 사람들이 찾은 상품을 같아요 순으로</span></li><li><b>내 캡처로 찾기</b><span>아무도 못 찾았으면 내 캡처로 직접 찾아요</span></li></ol><p>1이 없으면 2, 2도 없으면 3으로 내려가요</p></div>
+<div class="fs fw"><span class="fl">3 코드로 확인하는 것</span>
+<div class="dt">
+<div class="q"><b>크리에이터가 이 릴스에 상품을 붙여 뒀나요?</b></div>
+<div class="yn"><span class="y">예</span>상품이 바로 떠요 <em>사례 1</em></div>
+<div class="no">아니요 ↓</div>
+<div class="q"><b>먼저 공유한 사람들이 찾아 둔 답이 있나요?</b></div>
+<div class="yn"><span class="y">예</span>그 답을 같아요 순으로 보여 줘요 <em>사례 2·3</em></div>
+<div class="no">아니요 ↓</div>
+<div class="yn last"><span class="y n">끝</span>내 캡처로 직접 찾고, 찾은 상품은 다음 사람의 답이 돼요 <em>사례 3</em></div>
+</div></div>
 </div>
 <style>
 .flow{display:grid;grid-template-columns:1fr 20px 1.15fr 20px 1.5fr;align-items:stretch;gap:12px;background:#f5f6f7;border-radius:16px;padding:24px;margin:24px 0}
@@ -613,6 +622,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .flow .ord li:before{content:counter(o);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .flow .ord b{display:block;font-size:14px;color:#111}.flow .ord span{font-size:12px;color:#8a8f94}
 @media(max-width:760px){.flow{grid-template-columns:1fr}.flow .fa{width:2px;height:20px;justify-self:center;margin:0}.flow .fa:after{right:-4px;top:auto;bottom:-6px;border:5px solid transparent;border-top:7px solid #c9cdd2;border-bottom:0}}
+.flow .dt{width:100%;text-align:left}
+.flow .dt .q{background:#fff;border-radius:10px;box-shadow:0 0 0 1px #e3e5e8;padding:10px 12px}
+.flow .dt .q b{font-size:14px;line-height:1.45;color:#111}
+.flow .dt .yn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;line-height:1.5;color:#333;padding:8px 4px 0 12px}
+.flow .dt .yn .y{flex:none;font-size:11px;font-weight:700;color:#fff;background:#03a94d;border-radius:8px;padding:1px 7px}
+.flow .dt .yn .y.n{background:#111}
+.flow .dt .yn em{font-style:normal;font-size:11px;color:#8a8f94}
+.flow .dt .yn.last{background:#fff;border-radius:10px;box-shadow:0 0 0 1px #e3e5e8;padding:10px 12px;margin-top:0}
+.flow .dt .no{font-size:12px;color:#8a8f94;padding:6px 0 6px 12px}
 </style>
 
 <div class="case"><div class="ch"><span class="cn">1</span><div><b>상품 바로 보기</b><small>크리에이터가 릴스에 상품을 미리 연결해 둔 경우</small></div></div><p>크리에이터는 자동 DM 도구에 링크를 넣던 일을 크리에이터샵에서 합니다. 인스타 계정을 한 번 연동해 두면 <b>공유 쇼핑 탭에 내 릴스 목록이 뜨고, 릴스를 골라 상품을 붙이면 끝</b>이에요. 링크를 복사해 올 필요도 없습니다.</p><p>상품은 내 샵 상품이나 컬렉션, 쇼핑 커넥트의 수수료 상품, 내가 산 상품 중에서 고릅니다. 구매 링크가 크리에이터샵 링크 그대로라 <b>수수료도 지금처럼 크리에이터에게 정산됩니다.</b></p><div class="cs2"><figure><img src="proto_shot/clink.png" alt=""><figcaption><span class="cl">크리에이터</span>릴스를 고르고 보여 줄 상품에 체크해요</figcaption></figure><figure><img src="proto_shot/linked.png" alt=""><figcaption><span class="cl">소비자</span>공유하자마자 크리에이터가 연결한 상품이 떠요</figcaption></figure></div></div>
