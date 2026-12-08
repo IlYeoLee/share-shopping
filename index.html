@@ -784,7 +784,7 @@ if(S.loading)return['','','소비자','미니앱이 받는 건 링크 한 줄이
 if(S.uv=='app'&&S.pg=='home')return['','','소비자','공유 없이 열었을 때의 홈이에요.'];
 if(S.push)return['U','.push','소비자',typeof S.push=='object'?'내가 알려 준 상품이 팔렸어요. 판매 알림과 함께 네이버페이 포인트가 적립돼요':'물어본 사람 모두에게 알림이 가요. 크리에이터가 확인하는 순간 네이버 앱으로 알려요'];
 if(S.cpush)return['C','.push','크리에이터',/판매/.test(S.cpush.b)?'공유 쇼핑에서 생긴 판매는 브랜드 커넥트에서 바로 확인돼요':'크리에이터에게 알림이 가요. 질문은 댓글이 아니라 요청으로 모여요'];
-if(S.uv=='reel')return['U','.rail>div:nth-child(4)','소비자','지금은 댓글을 남기고 DM을 기다려요. 공유 쇼핑은 그 대신 공유 버튼에서 시작해요'];
+if(S.uv=='reel'&&S.sc===2)return['U','.rail>div:nth-child(4)','소비자','이 크리에이터는 크리에이터샵이 없어요. 왼쪽 화면처럼 네이버에 아무것도 연결돼 있지 않아도, 공유 버튼에서 시작해요'];if(S.uv=='reel')return['U','.rail>div:nth-child(4)','소비자','지금은 댓글을 남기고 DM을 기다려요. 공유 쇼핑은 그 대신 공유 버튼에서 시작해요'];
 if(S.uv=='igs')return['U','.apps .hl','소비자','휴대폰 공유 목록을 열어요. 인스타의 "공유"를 누르면 기본 공유 시트가 떠요'];
 if(S.uv=='gs'&&!S.nvm&&!S.sc)return['U','.row .hl','소비자','처음엔 NAVER를 눌러요. 네이버 앱이 받는 공유 메뉴는 이 안에 묶여 있어요']; if(S.uv=='gs'&&!S.nvm)return['U','.dsr .hl','소비자','한 번 써 본 뒤로는 맨 윗줄에 "공유 쇼핑"이 바로 떠요. 안드로이드 공유 바로가기예요']; if(S.uv=='gs')return['U','.nvm .hl','소비자','NAVER 안의 공유 메뉴에 "공유 쇼핑으로 상품 찾기"가 한 줄 더해져요'];
 if(S.uv=='pay')return['U','.npbig','소비자','바로 결제돼요. 네이버 로그인과 배송지, 네이버페이가 이미 있어서 입력할 게 없어요'];
@@ -810,7 +810,7 @@ function tick(){if(S.sc==null)return;const g=guide();const txt=g[2]+g[3]+(S.sc==
  {const ph=g[0]=='C'||(!g[0]&&g[2]=='크리에이터')?'C':g[0]=='U'||(!g[0]&&g[2]=='소비자')?'U':null;
   if(S.sc!==VS.sc){VS={sc:S.sc,ph:null,pair:''}}
   if(ph&&ph!=VS.ph){VS.pair=VS.ph?g[3]:'';VS.ph=ph}
-  const both=S.sc==null||!VS.ph||VS.pair==g[3]||(S.sc===1&&S.uv=='app'&&(!S.linked[R[S.ri].c]||S.push));
+  const both=S.sc==null||!VS.ph||VS.pair==g[3]||(S.sc===1&&S.uv=='app'&&(!S.linked[R[S.ri].c]||S.push))||(S.sc===2&&S.cr=='none'&&(S.uv=='reel'||S.uv=='igs'));
   document.querySelectorAll('.wrap .col').forEach((c,i)=>c.classList.toggle('off',!both&&(i==0?VS.ph!='C':VS.ph!='U')))}
  const on=Date.now()-lastAct>1000&&g[1];const box=g[0]=='C'?$('C'):g[0]=='U'?$('U'):null;const el=on&&box&&box.querySelector(g[1]);
  if(!el){document.querySelectorAll('.tap').forEach(e=>e.remove());return}
