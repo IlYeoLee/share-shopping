@@ -515,6 +515,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <h1>릴스 속 상품, 댓글 대신 공유로 찾게 하기</h1>
 <div class="by">2026년 12월, 네이버 동계 인턴 Design 지원 과제</div>
 
+<style>
+.tldr{background:#f5f6f7;border-radius:16px;padding:24px 28px;margin:8px 0 40px}
+.tldr>b{display:block;font-size:13px;font-weight:600;color:#03a94d;margin-bottom:12px}
+.tldr ul{list-style:none;margin:0;padding:0}
+.tldr li{position:relative;padding:10px 0 10px 16px;font-size:15px;line-height:1.6;color:#333;border-top:1px solid #e6e8ea}
+.tldr li:before{content:"";position:absolute;left:0;top:20px;width:5px;height:5px;border-radius:50%;background:#b8bcc0}
+.tldr li:first-child{border-top:0;padding:0 0 14px;font-size:16px;color:#111}
+.tldr li:first-child:before{display:none}
+@media(max-width:760px){.tldr{padding:18px 18px}.tldr li{font-size:14px}.tldr li:first-child{font-size:15px}}
+</style>
 <div class="tldr"><b>한눈에 보기</b><ul>
 <li><b>가설</b>: 릴스 속 상품이 궁금한 순간, 사용자는 댓글보다 공유를 먼저 누를 것이다. 이 문서는 그 가설을 검증하기 위한 첫 설계안이에요.</li>
 <li>릴스 속 상품이 궁금하면, 댓글 대신 <b>릴스를 네이버로 공유</b>합니다.</li>
