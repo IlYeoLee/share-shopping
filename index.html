@@ -588,11 +588,32 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <h2 id="s01">공유 한 번이면 무엇이 일어나나요</h2>
 <p>공유 버튼을 누르면 앱에서 앱으로 넘어가는 건 <b>링크 한 줄</b>뿐이에요. <code>instagram.com/reel/DgABC1234xy/</code>처럼 생겼고, 여기서 DgABC1234xy가 게시물마다 다른 <b>게시물 코드</b>입니다.</p>
 <p>공유 쇼핑은 <b>이 코드 하나로 "이 릴스에 연결된 상품"을 찾습니다.</b> 영상을 분석하지도, 인스타그램에서 이미지를 가져오지도 않아요. 결과는 크리에이터가 크리에이터샵을 어떻게 쓰고 있느냐에 따라 세 갈래로 나뉩니다.</p>
-<div class="ios">
-<figure><div class="m"><div class="mt">공유를 누르면 넘어오는 것</div><div class="sheet col"><div class="lk">인스타 → 공유 쇼핑</div><div class="op" style="background:#fff;box-shadow:inset 0 0 0 1px #e5e5e5;line-height:1.5;display:block;text-align:center;white-space:nowrap">instagram.com/reel/<br><b style="color:#03a94d">DgABC1234xy</b>/</div><div class="lk" style="margin-top:auto">영상도, 사진도 아닌 링크 한 줄</div></div></div><figcaption><b>1</b>공유로 넘어오는 건 링크 한 줄뿐이에요</figcaption></figure>
-<figure><div class="m"><div class="mt">릴스마다 다른 게시물 코드</div><div class="sheet col"><div class="op on"><i class="sp"></i><b>DgABC1234xy</b><em>겨울 자취방 필수템</em></div><div class="op">DgXYZ7890ab<em style="color:#929292">출근 서랍 간식</em></div><div class="op">DgMOOD5566q<em style="color:#929292">겨울 데일리룩</em></div></div></div><figcaption><b>2</b>링크 속 코드는 릴스마다 달라요. 그래서 어떤 릴스인지 정확히 알아요</figcaption></figure>
-<figure><div class="m"><div class="mt">이 코드로 찾는 것</div><div class="sheet col"><div class="op on"><i class="sp"></i><b>크리에이터가 연결한 상품</b><em>1</em></div><div class="op">먼저 찾은 사람들의 답<em style="color:#929292">2</em></div><div class="op">없으면 내 캡처로 찾기<em style="color:#929292">3</em></div></div></div><figcaption><b>3</b>같은 코드로 상품과 답을 찾아요. 영상은 분석하지 않아요</figcaption></figure>
+<div class="flow">
+<div class="fs"><span class="fl">1 공유</span><div class="reel" style="background-image:url('proto_img/reel1.jpg')"><em>NAVER로 공유</em></div><p>인스타 릴스에서<br>공유 → NAVER</p></div>
+<i class="fa"></i>
+<div class="fs"><span class="fl">2 넘어오는 것</span><div class="lnk">instagram.com/reel/<br><mark>DgABC1234xy</mark>/<small>↑ 게시물 코드</small></div><p>영상도 사진도 아닌<br>링크 한 줄이에요</p></div>
+<i class="fa"></i>
+<div class="fs fw"><span class="fl">3 코드로 찾는 순서</span><ol class="ord"><li><b>크리에이터가 연결한 상품</b><span>있으면 바로 떠요</span></li><li><b>먼저 찾은 사람들의 답</b><span>같아요 순으로 보여요</span></li><li><b>내 캡처로 찾기</b><span>답이 없을 때</span></li></ol><p>위에서부터 찾고,<br>있으면 거기서 보여 줘요</p></div>
 </div>
+<style>
+.flow{display:grid;grid-template-columns:1fr 20px 1.15fr 20px 1.5fr;align-items:stretch;gap:12px;background:#f5f6f7;border-radius:16px;padding:24px;margin:24px 0}
+.flow .fs{display:flex;flex-direction:column;align-items:center;text-align:center}
+.flow .fl{font-size:13px;font-weight:700;color:#03a94d;margin-bottom:12px}
+.flow .fs>p{margin:12px 0 0!important;font-size:13px!important;line-height:1.5!important;color:#8a8f94}
+.flow .reel{width:96px;height:128px;border-radius:12px;background-size:cover;background-position:center;position:relative;box-shadow:0 0 0 1px #e3e5e8}
+.flow .reel em{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border-radius:10px;padding:2px 8px}
+.flow .lnk{width:100%;box-sizing:border-box;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #e3e5e8;padding:18px 12px;font:14px/1.6 ui-monospace,Menlo,monospace;color:#333;min-height:128px;display:flex;flex-direction:column;justify-content:center}
+.flow .lnk mark{background:#e6f7ed;color:#03a94d;font-weight:700;border-radius:4px;padding:0 4px}
+.flow .lnk small{display:block;font:700 11px/1.4 Pretendard,sans-serif;color:#03a94d;margin-top:4px}
+.flow .fa{align-self:center;height:2px;background:#c9cdd2;position:relative;margin-top:24px}
+.flow .fa:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #c9cdd2;border-right:0}
+.flow .ord{list-style:none;margin:0;padding:0;width:100%;counter-reset:o;text-align:left}
+.flow .ord li{counter-increment:o;background:#fff;border-radius:10px;box-shadow:0 0 0 1px #e3e5e8;padding:8px 12px 8px 40px;position:relative;margin-bottom:6px;line-height:1.4}
+.flow .ord li:first-child{box-shadow:0 0 0 2px #03a94d}
+.flow .ord li:before{content:counter(o);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.flow .ord b{display:block;font-size:14px;color:#111}.flow .ord span{font-size:12px;color:#8a8f94}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow .fa{width:2px;height:20px;justify-self:center;margin:0}.flow .fa:after{right:-4px;top:auto;bottom:-6px;border:5px solid transparent;border-top:7px solid #c9cdd2;border-bottom:0}}
+</style>
 
 <div class="case"><div class="ch"><span class="cn">1</span><div><b>상품 바로 보기</b><small>크리에이터가 릴스에 상품을 미리 연결해 둔 경우</small></div></div><p>크리에이터는 자동 DM 도구에 링크를 넣던 일을 크리에이터샵에서 합니다. 인스타 계정을 한 번 연동해 두면 <b>공유 쇼핑 탭에 내 릴스 목록이 뜨고, 릴스를 골라 상품을 붙이면 끝</b>이에요. 링크를 복사해 올 필요도 없습니다.</p><p>상품은 내 샵 상품이나 컬렉션, 쇼핑 커넥트의 수수료 상품, 내가 산 상품 중에서 고릅니다. 구매 링크가 크리에이터샵 링크 그대로라 <b>수수료도 지금처럼 크리에이터에게 정산됩니다.</b></p><div class="cs2"><figure><img src="proto_shot/clink.png" alt=""><figcaption><span class="cl">크리에이터</span>릴스를 고르고 보여 줄 상품에 체크해요</figcaption></figure><figure><img src="proto_shot/linked.png" alt=""><figcaption><span class="cl">소비자</span>공유하자마자 크리에이터가 연결한 상품이 떠요</figcaption></figure></div></div>
 <div class="case"><div class="ch"><span class="cn">2</span><div><b>크리에이터에게 묻기</b><small>크리에이터샵은 쓰지만, 이 릴스에는 아직 상품이 없는 경우</small></div></div><p>이때도 화면이 비어 있지 않아요. <b>같은 릴스를 먼저 공유한 사람들이 찾아 둔 상품</b>이 보이고, 맞는 것 같으면 "같아요"를 눌러요. 같아요가 많은 상품이 맨 위로 올라갑니다.</p><p>정확한 답이 필요하면 "크리에이터에게 묻기"를 누릅니다. 요청은 공개 댓글이 아니라 크리에이터샵의 공유 쇼핑 탭에 "프로틴바 요청 17명"처럼 모여요. 크리에이터는 사람들이 찾아 둔 상품 가운데 자기 상품에 <b>"내 상품이에요"만 누르면 되고</b>, 그 순간 물어본 사람 모두에게 알림이 갑니다.</p><div class="cs2"><figure><img src="proto_shot/ask.png" alt=""><figcaption><span class="cl">소비자</span>먼저 찾은 사람들의 답과 같아요 수가 보여요</figcaption></figure><figure><img src="proto_shot/req.png" alt=""><figcaption><span class="cl">크리에이터</span>요청과 사람들의 답을 함께 보고 확인만 해요</figcaption></figure></div></div>
